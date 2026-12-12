@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Report - Personal Expense Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #2563eb;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .summary-box {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .summary-box h2 {
+      margin: 0;
+      color: #1d4ed8;
+      font-size: 22px;
+    }
+
+    .summary-box p {
+      margin: 5px 0 0;
+      color: #4b5563;
+      font-size: 14px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 10px;
+      border-bottom: 1px solid #eee;
+      font-size: 15px;
+    }
+
+    .progress-bar-bg {
+      background-color: #e5e7eb;
+      height: 8px;
+      border-radius: 4px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background-color: #2563eb;
+      height: 100%;
+    }
+
+    .cat-row {
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cat-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">Tracker</a>
+      <a href="report.html">Reports</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <h1>Expense Report</h1>
+
+    <div class="summary-box">
+      <h2>Total Spent: ₹<span id="report-total">0</span></h2>
+      <p id="expense-count">0 transactions recorded</p>
+    </div>
+
+    <h3>Spending by Category</h3>
+    <div id="category-breakdown"></div>
+
+    <h3>All Transactions</h3>
+    <ul id="report-list"></ul>
+
+    <button onclick="window.print()">Print / Save Report</button>
+  </div>
+
+  <script src="database.js"></script>
+  <script>
+    // Redirect to login if not signed in
+    if (!DB.getCurrentUser()) {
+      window.location.href = 'login.html';
+    }
+
+    const expenses = DB.getExpenses();
+    const totalEl = document.getElementById('report-total');
+    const countEl = document.getElementById('expense-count');
+    const breakdownEl = document.getElementById('category-breakdown');
+    const listEl = document.getElementById('report-list');
+
+    let grandTotal = 0;
+    const categoryTotals = { Food: 0, Travel: 0, Bills: 0 };
+
+    expenses.forEach(exp => {
+      grandTotal += exp.amount;
+      if (categoryTotals[exp.category] !== undefined) {
+        categoryTotals[exp.category] += exp.amount;
+      } else {
+        categoryTotals[exp.category] = exp.amount;
+      }
+
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${exp.title} <small style="color:#6b7280;">(${exp.category})</small></span><strong>₹${exp.amount.toFixed(2)}</strong>`;
+      listEl.appendChild(li);
+    });
+
+    totalEl.textContent = grandTotal.toFixed(2);
+    countEl.textContent = `${expenses.length} transaction${expenses.length === 1 ? '' : 's'} recorded`;
+
+    // Render category progress bars
+    Object.keys(categoryTotals).forEach(cat => {
+      const amount = categoryTotals[cat];
+      const percent = grandTotal > 0 ? Math.round((amount / grandTotal) * 100) : 0;
+
+      const row = document.createElement('div');
+      row.className = 'cat-row';
+      row.innerHTML = `
+        <div class="cat-header">
+          <span>${cat}</span>
+          <span>₹${amount.toFixed(2)} (${percent}%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width: ${percent}%;"></div>
+        </div>
+      `;
+      breakdownEl.appendChild(row);
+    });
+  </script>
+</body>
+</html>

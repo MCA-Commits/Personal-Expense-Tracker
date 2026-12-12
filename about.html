@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Personal Expense Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #2563eb;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #111827;
+    }
+
+    h3 {
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #4b5563;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    ul {
+      padding-left: 20px;
+      color: #4b5563;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 16px;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .btn-back:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">Tracker</a>
+      <a href="report.html">Reports</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <h1>About This App</h1>
+    <p><strong>Personal Expense Tracker</strong> is a lightweight, browser-based tool designed to help you record daily spending, categorize expenses, and stay on top of your budget.</p>
+
+    <h3>Key Features</h3>
+    <ul>
+      <li><strong>Quick Expense Logging:</strong> Add expenses with custom names, amounts in ₹, and categories (Food, Travel, Bills).</li>
+      <li><strong>Category Reports:</strong> View category-wise spending totals and percentages in real time.</li>
+      <li><strong>Private Local Storage:</strong> All user sessions and expense records are stored directly in your browser via <code>database.js</code>.</li>
+    </ul>
+
+    <h3>How to Use</h3>
+    <p>Log in with your account credentials, add daily transactions on the main Tracker page, and switch to the Reports tab anytime to review where your money goes.</p>
+
+    <a href="index.html" class="btn-back">Back to Expense Tracker</a>
+  </div>
+</body>
+</html>
