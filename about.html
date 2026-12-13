@@ -1,109 +1,206 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About - Personal Expense Tracker</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f8;
-      display: flex;
-      justify-content: center;
-      padding: 40px;
-      margin: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Personal Expense Tracker</title>
 
-    .container {
-      background: white;
-      padding: 25px;
-      border-radius: 10px;
-      width: 100%;
-      max-width: 450px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #eee;
-    }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
 
-    nav a {
-      text-decoration: none;
-      color: #2563eb;
-      font-weight: bold;
-      font-size: 14px;
-    }
+        .container {
+            background: white;
+            max-width: 650px;
+            width: 100%;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
 
-    nav a:hover {
-      text-decoration: underline;
-    }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e5e7eb;
+        }
 
-    h1 {
-      margin-top: 0;
-      color: #111827;
-    }
+        nav a {
+            text-decoration: none;
+            color: #4f46e5;
+            font-size: 14px;
+            font-weight: bold;
+        }
 
-    h3 {
-      color: #1f2937;
-      margin-bottom: 8px;
-    }
+        nav a:hover {
+            color: #312e81;
+        }
 
-    p {
-      color: #4b5563;
-      line-height: 1.5;
-      font-size: 15px;
-    }
+        h1 {
+            color: #1e293b;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
 
-    ul {
-      padding-left: 20px;
-      color: #4b5563;
-      line-height: 1.6;
-      font-size: 15px;
-    }
+        h3 {
+            color: #3730a3;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
 
-    .btn-back {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 10px 16px;
-      background-color: #2563eb;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-      font-size: 15px;
-      text-align: center;
-    }
+        p {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.8;
+        }
 
-    .btn-back:hover {
-      background-color: #1d4ed8;
-    }
-  </style>
+        ul {
+            padding-left: 22px;
+            color: #475569;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background: #eef2ff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #3730a3;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <div class="container">
-    <nav>
-      <a href="index.html">Tracker</a>
-      <a href="report.html">Reports</a>
-      <a href="about.html">About</a>
-    </nav>
 
-    <h1>About This App</h1>
-    <p><strong>Personal Expense Tracker</strong> is a lightweight, browser-based tool designed to help you record daily spending, categorize expenses, and stay on top of your budget.</p>
+    <div class="container">
 
-    <h3>Key Features</h3>
-    <ul>
-      <li><strong>Quick Expense Logging:</strong> Add expenses with custom names, amounts in ₹, and categories (Food, Travel, Bills).</li>
-      <li><strong>Category Reports:</strong> View category-wise spending totals and percentages in real time.</li>
-      <li><strong>Private Local Storage:</strong> All user sessions and expense records are stored directly in your browser via <code>database.js</code>.</li>
-    </ul>
+        <nav>
+            <a href="index.html">Tracker</a>
+            <a href="report.html">Reports</a>
+            <a href="about.html">About</a>
+        </nav>
 
-    <h3>How to Use</h3>
-    <p>Log in with your account credentials, add daily transactions on the main Tracker page, and switch to the Reports tab anytime to review where your money goes.</p>
+        <h1>About This App</h1>
 
-    <a href="index.html" class="btn-back">Back to Expense Tracker</a>
-  </div>
+        <p>
+            <strong>Personal Expense Tracker</strong> is a simple and user-friendly
+            application that helps users manage their daily income and expenses.
+            It allows users to record transactions, organize spending into
+            categories, and understand their financial activities.
+        </p>
+
+        <div class="highlight">
+            <h3>Our Purpose</h3>
+            <p>
+                Our goal is to help users manage their money effectively,
+                control unnecessary spending, and develop better saving habits.
+            </p>
+        </div>
+
+        <h3>Key Features</h3>
+
+        <ul>
+            <li>
+                <strong>Income Management:</strong>
+                Record and track your daily earnings.
+            </li>
+
+            <li>
+                <strong>Expense Tracking:</strong>
+                Add expenses with names, amounts, dates, and categories.
+            </li>
+
+            <li>
+                <strong>Category Management:</strong>
+                Organize expenses into Food, Travel, Shopping, Bills, and other categories.
+            </li>
+
+            <li>
+                <strong>Transaction History:</strong>
+                View your previous income and expense records.
+            </li>
+
+            <li>
+                <strong>Expense Reports:</strong>
+                Analyze category-wise spending and understand where your money goes.
+            </li>
+
+            <li>
+                <strong>Budget Management:</strong>
+                Monitor your spending and make better financial decisions.
+            </li>
+        </ul>
+
+        <h3>How to Use</h3>
+
+        <p>
+            First, log in to your account. Then add your income and daily expenses
+            through the dashboard. Visit the transaction history to view previous
+            records and use the reports section to analyze your spending.
+        </p>
+
+        <a href="index.html" class="btn-back">
+            Back to Expense Tracker
+        </a>
+
+        <footer>
+            © 2026 Personal Expense Tracker. All Rights Reserved.
+        </footer>
+
+    </div>
+
 </body>
 </html>

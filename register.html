@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #6c4ab6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        a { color: #6c4ab6; }
+        #message { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Create Account</h2>
+
+        <form id="register-form">
+            <input type="email" id="email" placeholder="Enter email" required>
+            <input type="password" id="password" placeholder="Enter password" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="message"></p>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+
+    <script src="database.js"></script>
+    <script>
+        document.getElementById("register-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const result = DB.registerUser(email, password);
+
+            document.getElementById("message").textContent = result.message;
+
+            if (result.success) {
+                alert("Registration successful! Please login.");
+                window.location.href = "login.html";
+            }
+        });
+    </script>
+</body>
+</html>
